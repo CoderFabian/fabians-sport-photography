@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl" data-title-nl="Fabian | 404" data-title-en="Fabian | 404">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabian | 404</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="extras/instapfp.jpeg">
+</head>
+<body>
+<header>
+    <a href="index.html" class="logo-box">
+        <span class="logo-full">FABIAN MES</span>
+        <span class="logo-short">FM</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Open menu" data-i18n-attr="aria-label:menu_open" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <nav id="site-nav">
+        <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="work.html" data-i18n="nav_portfolio">Portfolio</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Over mij</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+    </nav>
+    <button class="lang-toggle" type="button" data-lang-toggle data-i18n="lang_toggle">EN</button>
+    <button class="menu-overlay" aria-label="Sluit menu" data-i18n-attr="aria-label:menu_close"></button>
+</header>
+
+<main>
+    <section class="not-found">
+        <h1 data-i18n="notfound_heading">404</h1>
+        <p data-i18n="notfound_text">Deze pagina bestaat niet (meer). Ga terug naar de homepage om verder te kijken.</p>
+        <a class="see-more-link" href="index.html" data-i18n="notfound_cta">Terug naar home</a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p data-i18n="footer_text">&copy; 2026 Fabian Mes. Alle foto's zijn van mij. Alle rechten voorbehouden.</p>
+</footer>
+
+<script src="i18n.js" defer></script>
+<script src="nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl" data-title-nl="Fabian | Portfolio" data-title-en="Fabian | Portfolio">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabian | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="extras/instapfp.jpeg">
+</head>
+<body class="work-page">
+
+<header>
+    <a href="index.html" class="logo-box">
+        <span class="logo-full">FABIAN MES</span>
+        <span class="logo-short">FM</span>
+    </a>
+    <button class="mobile-menu-toggle" aria-label="Open menu" data-i18n-attr="aria-label:menu_open" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <nav id="site-nav">
+        <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="work.html" class="active" data-i18n="nav_portfolio">Portfolio</a></li>
+            <li><a href="about.html" data-i18n="nav_about">Over mij</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+    </nav>
+    <button class="lang-toggle" type="button" data-lang-toggle data-i18n="lang_toggle">EN</button>
+    <button class="menu-overlay" aria-label="Sluit menu" data-i18n-attr="aria-label:menu_close"></button>
+</header>
+
+<main>
+    <section class="page-hero page-hero-work">
+        <div class="hero-content">
+            <h1 data-i18n-html="work_hero_title">Sport<br><span class="thin">Portfolio</span></h1>
+            <p data-i18n="work_hero_subtitle">Een selectie van sportmomenten uit mijn portfolio.</p>
+        </div>
+    </section>
+
+    <section class="page-content">
+        <div class="text-block">
+            <h2 data-i18n="work_section_title">Wedstrijden, teammomenten &amp; actie</h2>
+        </div>
+
+        <div class="work-photo-grid" data-auto-work></div>
+    </section>
+
+    <section class="instagram-follow">
+        <p class="instagram-follow-title" data-i18n="instagram_follow">Volg mij op Instagram</p>
+        <a class="instagram-profile-link" href="https://instagram.com/f_fabiannn" target="_blank" rel="noopener noreferrer">
+            <img class="instagram-profile-avatar" src="extras/instapfp.jpeg" alt="Instagram profielfoto van Fabian" data-i18n-attr="alt:ig_avatar_alt" width="46" height="46" loading="lazy" decoding="async">
+            <span class="instagram-profile-meta">
+                <span class="instagram-profile-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zm8.9 1.75a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg>
+                    <span data-i18n="contact_instagram">Instagram</span>
+                </span>
+                <span class="instagram-handle">@f_fabiannn</span>
+            </span>
+        </a>
+        <section class="recognition-box" aria-labelledby="recognition-title">
+            <div class="recognition-heading">
+                <p class="recognition-kicker" data-i18n="recognition_kicker">Mijn erkenningen</p>
+                <h3 id="recognition-title" data-i18n="recognition_title">Erkend</h3>
+            </div>
+            <div class="recognition-list">
+                <article class="recognition-card">
+                    <span class="recognition-number" aria-hidden="true">01</span>
+                    <p class="recognition-card-label" data-i18n="recognition_event_label">Evenementfotografie</p>
+                    <h4 data-i18n="recognition_event_name">NK Turnen</h4>
+                    <p class="recognition-card-detail" data-i18n="recognition_event_detail">Officiële evenementfotograaf · Rotterdam Ahoy</p>
+                </article>
+                <article class="recognition-card">
+                    <span class="recognition-number" aria-hidden="true">02</span>
+                    <p class="recognition-card-label" data-i18n="recognition_platform_label">Publicatie</p>
+                    <h4>PicFee</h4>
+                    <p class="recognition-card-detail" data-i18n="recognition_platform_detail">Uitgelicht op de officiële PicFee-pagina</p>
+                </article>
+            </div>
+        </section>
+    </section>
+</main>
+<footer class="site-footer">
+    <p data-i18n="footer_text">&copy; 2026 Fabian Mes. Alle foto's zijn van mij. Alle rechten voorbehouden.</p>
+</footer>
+
+<script src="i18n.js" defer></script>
+<script src="nav.js" defer></script>
+<script src="gallery.js" defer></script>
+</body>
+</html>
