@@ -43,13 +43,14 @@ async function refreshSession() {
 
 $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const button = event.currentTarget.querySelector('button');
+  const formElement = event.currentTarget;
+  const button = formElement.querySelector('button');
   button.disabled = true;
   showMessage(loginMessage, 'Bezig met inloggen…');
   try {
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     await request('/.netlify/functions/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: form.get('email'), password: form.get('password') }) });
-    event.currentTarget.reset();
+    formElement.reset();
     await refreshSession();
   } catch (error) { showMessage(loginMessage, error.message, 'error'); }
   finally { button.disabled = false; }
