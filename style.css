@@ -462,6 +462,20 @@ nav a.active {
     margin: 0 auto;
 }
 
+.photo-open,
+.photo-open img,
+.photo-viewer,
+.photo-viewer img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.photo-open img,
+.photo-viewer img {
+    -webkit-user-drag: none;
+}
+
 .home-work-item {
     position: relative;
     display: block;

@@ -96,7 +96,7 @@
         const labels = photoLabels(src);
         return `
       <button class="home-work-item photo-open" type="button" data-photo-src="${src}" aria-label="${labels.action}">
-        <img src="${src}" alt="${labels.alt}" loading="lazy" decoding="async" onerror="this.closest('button').remove()">
+        <img src="${src}" alt="${labels.alt}" draggable="false" loading="lazy" decoding="async" onerror="this.closest('button').remove()">
       </button>`;
       })
       .join("");
@@ -115,7 +115,7 @@
         return `
       <figure class="work-photo-item">
         <button class="photo-open" type="button" data-photo-src="${src}" aria-label="${labels.action}">
-          <img src="${src}" alt="${labels.alt}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()">
+          <img src="${src}" alt="${labels.alt}" draggable="false" loading="lazy" decoding="async" onerror="this.closest('figure').remove()">
         </button>
       </figure>`;
       })
@@ -129,11 +129,22 @@
       <button class="photo-viewer-close" type="button">×</button>
       <button class="photo-viewer-nav photo-viewer-prev" type="button">‹</button>
       <figure class="photo-viewer-figure">
-        <img class="photo-viewer-image" alt="">
+        <img class="photo-viewer-image" alt="" draggable="false">
         <figcaption class="photo-viewer-count" aria-live="polite"></figcaption>
       </figure>
       <button class="photo-viewer-nav photo-viewer-next" type="button">›</button>`;
     document.body.append(dialog);
+
+    document.addEventListener("contextmenu", (event) => {
+      if (event.target instanceof Element && event.target.closest(".photo-open, .photo-viewer")) {
+        event.preventDefault();
+      }
+    });
+    document.addEventListener("dragstart", (event) => {
+      if (event.target instanceof HTMLImageElement && event.target.closest(".photo-open, .photo-viewer")) {
+        event.preventDefault();
+      }
+    });
 
     const image = dialog.querySelector(".photo-viewer-image");
     const count = dialog.querySelector(".photo-viewer-count");
