@@ -1,0 +1,11 @@
+{
+  "name": "fabians-sport-photography",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "netlify dev" },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12",
+    "@netlify/identity": "2.0.1"
+  },
+  "devDependencies": { "netlify-cli": "27.22.0" }
+}

@@ -196,8 +196,18 @@
     });
   }
 
-  function initGalleries() {
-    const images = unique([...FEATURED_WORK, ...ALL_IMAGES]);
+  async function initGalleries() {
+    let uploadedImages = [];
+    try {
+      const response = await fetch("/.netlify/functions/gallery", { headers: { Accept: "application/json" } });
+      if (response.ok) {
+        const data = await response.json();
+        uploadedImages = Array.isArray(data.images) ? data.images.map((image) => image.url) : [];
+      }
+    } catch (error) {
+      // The static portfolio still works on GitHub Pages and during local preview.
+    }
+    const images = unique([...FEATURED_WORK, ...ALL_IMAGES, ...uploadedImages]);
     if (images.length === 0) {
       return;
     }
