@@ -1,4 +1,4 @@
-import { acceptInvite, handleAuthCallback } from '@netlify/identity';
+import { acceptInvite, handleAuthCallback, updateUser } from '@netlify/identity';
 
 const $ = (selector) => document.querySelector(selector);
 const loginPanel = $('#login-panel');
@@ -8,7 +8,7 @@ const invitePanel = $('#invite-panel');
 const loginMessage = $('#login-message');
 const uploadMessage = $('#upload-message');
 const inviteMessage = $('#invite-message');
-let pendingInviteToken = null;
+let pendingPasswordSetup = null;
 
 function showMessage(node, message, kind = '') {
   node.textContent = message;
@@ -67,7 +67,7 @@ $('#invite-form').addEventListener('submit', async (event) => {
   const password = form.elements.password.value;
   const confirmation = form.elements['password-confirm'].value;
   const button = form.querySelector('button');
-  if (!pendingInviteToken) {
+  if (!pendingPasswordSetup) {
     showMessage(inviteMessage, 'Deze uitnodigingslink is verlopen of al gebruikt. Vraag een nieuwe uitnodiging aan.', 'error');
     return;
   }
@@ -82,8 +82,12 @@ $('#invite-form').addEventListener('submit', async (event) => {
   button.disabled = true;
   showMessage(inviteMessage, 'Je beheeraccount wordt aangemaakt…');
   try {
-    await acceptInvite(pendingInviteToken, password);
-    pendingInviteToken = null;
+    if (pendingPasswordSetup.type === 'invite') {
+      await acceptInvite(pendingPasswordSetup.token, password);
+    } else {
+      await updateUser({ password });
+    }
+    pendingPasswordSetup = null;
     history.replaceState(null, '', `${location.pathname}${location.search}`);
     form.reset();
     invitePanel.hidden = true;
@@ -97,7 +101,12 @@ async function initializeAdmin() {
   try {
     const callback = await handleAuthCallback();
     if (callback?.type === 'invite' && callback.token) {
-      pendingInviteToken = callback.token;
+      pendingPasswordSetup = { type: 'invite', token: callback.token };
+    } else if (callback?.type === 'recovery') {
+      pendingPasswordSetup = { type: 'recovery' };
+      $('#password-setup-instructions').textContent = 'Kies een nieuw wachtwoord voor je beheeraccount.';
+    }
+    if (pendingPasswordSetup) {
       loginPanel.hidden = deniedPanel.hidden = dashboard.hidden = true;
       invitePanel.hidden = false;
       return;
