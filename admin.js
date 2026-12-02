@@ -1,9 +1,14 @@
+import { acceptInvite, handleAuthCallback } from '@netlify/identity';
+
 const $ = (selector) => document.querySelector(selector);
 const loginPanel = $('#login-panel');
 const deniedPanel = $('#denied-panel');
 const dashboard = $('#dashboard');
+const invitePanel = $('#invite-panel');
 const loginMessage = $('#login-message');
 const uploadMessage = $('#upload-message');
+const inviteMessage = $('#invite-message');
+let pendingInviteToken = null;
 
 function showMessage(node, message, kind = '') {
   node.textContent = message;
@@ -55,6 +60,55 @@ async function logout() {
 }
 $('#logout').addEventListener('click', logout);
 $('#logout-denied').addEventListener('click', logout);
+
+$('#invite-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const password = form.elements.password.value;
+  const confirmation = form.elements['password-confirm'].value;
+  const button = form.querySelector('button');
+  if (!pendingInviteToken) {
+    showMessage(inviteMessage, 'Deze uitnodigingslink is verlopen of al gebruikt. Vraag een nieuwe uitnodiging aan.', 'error');
+    return;
+  }
+  if (password.length < 8) {
+    showMessage(inviteMessage, 'Kies een wachtwoord van minimaal 8 tekens.', 'error');
+    return;
+  }
+  if (password !== confirmation) {
+    showMessage(inviteMessage, 'De wachtwoorden zijn niet hetzelfde.', 'error');
+    return;
+  }
+  button.disabled = true;
+  showMessage(inviteMessage, 'Je beheeraccount wordt aangemaakt…');
+  try {
+    await acceptInvite(pendingInviteToken, password);
+    pendingInviteToken = null;
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+    form.reset();
+    invitePanel.hidden = true;
+    await refreshSession();
+  } catch (error) {
+    showMessage(inviteMessage, error.message || 'Account aanmaken is niet gelukt. Vraag zo nodig een nieuwe uitnodiging aan.', 'error');
+  } finally { button.disabled = false; }
+});
+
+async function initializeAdmin() {
+  try {
+    const callback = await handleAuthCallback();
+    if (callback?.type === 'invite' && callback.token) {
+      pendingInviteToken = callback.token;
+      loginPanel.hidden = deniedPanel.hidden = dashboard.hidden = true;
+      invitePanel.hidden = false;
+      return;
+    }
+  } catch {
+    loginPanel.hidden = false;
+    showMessage(loginMessage, 'De uitnodigingslink is verlopen of ongeldig. Vraag een nieuwe uitnodiging aan.', 'error');
+    return;
+  }
+  await refreshSession();
+}
 
 const fileInput = $('#photo-file');
 fileInput.addEventListener('change', () => {
@@ -138,4 +192,4 @@ async function loadPhotos() {
   }
 }
 
-refreshSession();
+initializeAdmin();

@@ -10,12 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admin.css">
-  <script src="admin.js" defer></script>
+  <script src="admin.bundle.js" type="module"></script>
 </head>
 <body class="admin-page">
   <main class="admin-shell">
     <a class="admin-back" href="work.html">← Terug naar portfolio</a>
     <div class="admin-heading"><span class="admin-kicker">FABIAN MES · BEHEER</span><h1>Portfolio <span>beheren</span></h1><p>Voor toegang heb je een Netlify-uitnodiging met adminrechten nodig. Via de uitnodigingsmail stel je zelf je wachtwoord in.</p></div>
+    <section id="invite-panel" class="admin-panel" hidden>
+      <h2>Stel je wachtwoord in</h2>
+      <p>Kies een wachtwoord voor je beheeraccount. Je kunt daarna met het uitgenodigde e-mailadres inloggen.</p>
+      <form id="invite-form">
+        <label for="invite-password">Nieuw wachtwoord</label><input id="invite-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="invite-password-confirm">Bevestig wachtwoord</label><input id="invite-password-confirm" name="password-confirm" type="password" autocomplete="new-password" minlength="8" required>
+        <button class="admin-button" type="submit">Account aanmaken</button>
+      </form>
+      <p class="admin-message" id="invite-message" role="status" aria-live="polite"></p>
+    </section>
     <section id="login-panel" class="admin-panel" hidden>
       <h2>Inloggen</h2>
       <form id="login-form">
